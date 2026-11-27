@@ -11,6 +11,7 @@ test("runtime exports of index.ts", async () => {
       "ElicitorTransportError",
       "ReportList",
       "ReportThread",
+      "Roadmap",
       "SummaryConfirm",
       "bundles",
       "createFetchRoadmapTransport",
