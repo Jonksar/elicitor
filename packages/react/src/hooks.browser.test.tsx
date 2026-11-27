@@ -404,6 +404,11 @@ describe("the report flow", () => {
     expect(result.current.elicitor.transport).toBe(transport);
   });
 
+  it("returns null outside the provider when the provider is optional", async () => {
+    const { result } = await renderHook(() => useElicitor({ optional: true }));
+    expect(result.current).toBeNull();
+  });
+
   it("throws a clear error outside the provider", async () => {
     const spy = vi.spyOn(console, "error").mockImplementation(() => {});
     try {

@@ -148,9 +148,7 @@ and votes on those items. Give each item a stable `id`, a short `title`, a plain
 `url` links to a public issue or post. Use an HTTP(S) URL or a relative link.
 
 For demos and tests, call `createMemoryRoadmap(items, options?)` from `@elicitor/core`. Its
-`list(userId)` is synchronous, `vote(userId, id, voted)` returns a promise, and `set(items)`
-replaces the curated items. `set` uses each supplied count as a new baseline and keeps tracked
-user votes for retained ids. Removing an id drops its tracked votes. Initial `viewerVoted`
+`list(userId)` is synchronous and `vote(userId, id, voted)` returns a promise. Initial `viewerVoted`
 flags belong to `options.userId` when supplied. `set` ignores the supplied `viewerVoted` flags.
 
 For an in-browser demo, import `createMemoryRoadmapTransport` from `@elicitor/react/testing`.
