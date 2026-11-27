@@ -149,7 +149,7 @@ and votes on those items. Give each item a stable `id`, a short `title`, a plain
 
 For demos and tests, call `createMemoryRoadmap(items, options?)` from `@elicitor/core`. Its
 `list(userId)` is synchronous and `vote(userId, id, voted)` returns a promise. Initial `viewerVoted`
-flags belong to `options.userId` when supplied. `set` ignores the supplied `viewerVoted` flags.
+flags belong to `options.userId` when supplied.
 
 For an in-browser demo, import `createMemoryRoadmapTransport` from `@elicitor/react/testing`.
 It takes `items` and optional `{ userId, delayMs }`, implements `RoadmapTransport`, and exposes
