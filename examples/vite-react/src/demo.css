@@ -209,3 +209,27 @@ h1 {
   padding-top: 20px;
   border-top: 1px solid var(--page-border);
 }
+
+.roadmap-card {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+@media (max-width: 520px) {
+  .card {
+    padding: 16px;
+  }
+
+  .card-head {
+    flex-wrap: wrap;
+  }
+
+  .lines {
+    font-size: 12px;
+  }
+
+  .lines th,
+  .lines td {
+    padding: 8px 3px;
+  }
+}
