@@ -7,8 +7,6 @@ import type { RenderError } from "./report-thread.tsx";
 
 export interface RoadmapProps {
   readonly transport: RoadmapTransport;
-  /** Show these stages in this order. Defaults to in progress, planned, considering, shipped. */
-  readonly stages?: ReadonlyArray<RoadmapStage>;
   readonly onSuggest?: () => void;
   readonly showTitle?: boolean;
   readonly colorScheme?: ColorScheme;
@@ -34,7 +32,6 @@ const publicHref = (url?: string): string | undefined => {
 /** A host-owned roadmap with an optimistic vote toggle for each unfinished item. */
 export function Roadmap({
   transport,
-  stages = STAGES,
   onSuggest,
   showTitle = true,
   colorScheme = "system",
@@ -48,7 +45,7 @@ export function Roadmap({
   const roadmap = useRoadmap(transport);
   const headingId = useId();
   const retry = () => void roadmap.reload();
-  const groups = stages.map((stage) => ({
+  const groups = STAGES.map((stage) => ({
     stage,
     items: roadmap.items
       .filter((item) => item.stage === stage)

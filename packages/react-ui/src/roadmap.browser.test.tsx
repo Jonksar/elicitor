@@ -68,7 +68,7 @@ describe("<Roadmap />", () => {
     await expect.element(page.getByRole("button", { name: "Vote for Done work" })).toBeDisabled();
   });
 
-  it("filters stages in the host's order and keeps an accessible name without the title", async () => {
+  it("keeps every stage in fixed order and an accessible name without the title", async () => {
     await render(
       <Roadmap
         transport={createMemoryRoadmapTransport([
@@ -76,19 +76,20 @@ describe("<Roadmap />", () => {
           item({ id: "idea", title: "An idea", stage: "considering" }),
           item({ id: "done", title: "Done work", stage: "shipped" }),
         ])}
-        stages={["shipped", "planned"]}
         showTitle={false}
       />,
     );
     await expect.element(page.getByRole("region", { name: "Roadmap", exact: true })).toBeVisible();
+    await expect.element(page.getByRole("heading", { name: "Planned (1)" })).toBeVisible();
     expect(page.getByRole("heading", { level: 2 }).elements()).toHaveLength(0);
     expect(
       page
-        .getByRole("button")
+        .getByRole("heading", { level: 3 })
         .elements()
-        .map((node) => node.getAttribute("aria-label")),
-    ).toEqual(["Vote for Done work", "Vote for Export reports"]);
-    expect(page.getByText("An idea", { exact: true }).elements()).toHaveLength(0);
+        .map((node) => node.textContent),
+    ).toEqual(["In progress (0)", "Planned (1)", "Considering (1)", "Shipped (1)"]);
+    await expect.element(page.getByText("An idea", { exact: true })).toBeVisible();
+    expect(page.getByRole("button", { name: "Suggest something" }).elements()).toHaveLength(0);
   });
 
   it("toggles a vote and reads back the server count", async () => {

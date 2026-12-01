@@ -27,31 +27,15 @@ also works on its own with `locale` and `messages` props. Item titles and descri
 content in the language you choose. Stage names, button labels and notices use the widget's
 messages. See [texts and languages](i18n.md).
 
-The default stage order is `in_progress`, `planned`, `considering`, `shipped`. Pass `stages` to
-choose which stages appear and their order. Items within a stage sort by vote count, then title.
+Stages appear in the order `in_progress`, `planned`, `considering`, `shipped`.
+Items within a stage sort by vote count, then title.
 Votes update optimistically while the request runs, and a failed vote restores the previous
 item with an error notice. The server's returned item supplies the final count and viewer vote.
 
-Set `onSuggest` to show a "Suggest something" button. With the report widget mounted, it can open
-the existing report flow with localized region-select labels.
+Set `onSuggest` to show a "Suggest something" button that runs your suggestion handler. The host
+owns the suggestion flow. Without `onSuggest`, the button is hidden.
 
-```tsx
-import { Roadmap, useElicitor, useMessages } from "@elicitor/react-ui";
-
-function ProductRoadmap() {
-  const { open } = useElicitor();
-  const { overlayLabels } = useMessages();
-  return (
-    <Roadmap
-      transport={transport}
-      onSuggest={() => void open({ labels: overlayLabels }).catch(() => {})}
-    />
-  );
-}
-```
-
-Keep `<Elicitor />` mounted under the same provider to render the report dialogs. For a custom
-roadmap UI, use `useRoadmap(transport)` from `@elicitor/react`.
+For a custom roadmap UI, use `useRoadmap(transport)` from `@elicitor/react`.
 
 ## Server
 

@@ -94,16 +94,16 @@ sentence), number and date. Loads on mount. A row opened from the list stops sho
 Reply, confirm and withdraw controls follow `canReply`, `canConfirm` and `canWithdraw` from the
 report strictly: when a flag is false the control is not rendered at all. The host backend decides.
 
-### `<Roadmap transport stages? onSuggest? showTitle? colorScheme? className? renderError? locale? messages? />`
+### `<Roadmap transport onSuggest? showTitle? colorScheme? className? renderError? locale? messages? />`
 
 Items grouped by stage with a vote toggle and optional public details link. Shipped items show
 their counts with voting disabled. Items sort by votes, then title. A failed vote restores the
 previous item and shows an error notice.
 
 - `transport` is a `RoadmapTransport`, such as `createFetchRoadmapTransport("/api/elicitor")`.
-- `stages` selects the stages and their order. The default is `in_progress`, `planned`,
-  `considering`, `shipped`.
-- `onSuggest` renders a "Suggest something" button and runs when it is pressed.
+- Stages appear in the order `in_progress`, `planned`, `considering`, `shipped`.
+- `onSuggest` renders a "Suggest something" button and runs the host's suggestion handler when
+  pressed.
 - `showTitle={false}` hides the built-in heading and keeps an accessible name.
 - `renderError(error, retry)` replaces the default notice as on `ReportThread`.
 - `locale` and `messages` let the component work without a provider. Inside a provider, its

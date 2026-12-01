@@ -6,8 +6,6 @@ import {
   ReportList,
   ReportThread,
   Roadmap,
-  useElicitor,
-  useMessages,
 } from "@elicitor/react-ui";
 import { type ReactElement, useEffect, useState } from "react";
 
@@ -168,15 +166,9 @@ function OrdersCard(): ReactElement {
 }
 
 function RoadmapCard({ colorScheme }: { readonly colorScheme: ColorScheme }): ReactElement {
-  const { open } = useElicitor();
-  const { overlayLabels } = useMessages();
   return (
     <section className="card roadmap-card">
-      <Roadmap
-        transport={roadmapTransport}
-        colorScheme={colorScheme}
-        onSuggest={() => void open({ labels: overlayLabels }).catch(() => {})}
-      />
+      <Roadmap transport={roadmapTransport} colorScheme={colorScheme} />
     </section>
   );
 }
