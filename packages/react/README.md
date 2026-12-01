@@ -59,7 +59,8 @@ types `MemoryTransport`, `MemoryTransportOptions`, `MemoryRoadmapTransport` and
 
 ## Error contract
 
-These rules hold for every hook:
+These rules hold for `useElicitor`, `useReport` and `useCapture`. For `useRoadmap`, see
+[Roadmap](#roadmap).
 
 - **Loads never reject.** That covers `reports.refresh()` and `useReport().refresh()`, including
   the automatic load when the id changes. A failure is stored in `status: "error"` and `error`.
@@ -130,8 +131,8 @@ interface ElicitorCaptureConfig {
 - `capture.requestLog`: a `RequestLog` from `createRequestLog()` (its `entries()` is read), or a
   function. Both are read when the context is captured. Without it, the request log is left to
   `collectContext`'s default (empty).
-- `onError` receives every transport or capture error a hook stores in its state (see the error
-  contract). It never receives `ElicitorActionError`.
+- `onError` receives every transport or capture error stored in state by the hooks covered in the
+  [error contract](#error-contract). It never receives `ElicitorActionError`.
 - `onReportCreated` is called after `transport.create` resolves, from both `submit()` and
   `createReport()`.
 - Every callback prop is read at call time, so it may change between renders.
