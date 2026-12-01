@@ -9,6 +9,21 @@ export type Messages = {
   readonly report: string;
   /** Title of the reporter's own report list. */
   readonly list: string;
+  readonly roadmap: string;
+  readonly roadmapEmpty: string;
+  readonly roadmapLoadFailed: string;
+  readonly roadmapVoteFailed: string;
+  readonly roadmapSuggest: string;
+  /** "{title}" is the roadmap item's title. */
+  readonly roadmapDetails: string;
+  /** Stable toggle name. "{title}" is the roadmap item's title. */
+  readonly roadmapVote: string;
+  /** "{votes}" is the item's current vote count. */
+  readonly roadmapVotes: string;
+  readonly roadmap_in_progress: string;
+  readonly roadmap_planned: string;
+  readonly roadmap_considering: string;
+  readonly roadmap_shipped: string;
   /** Region-select overlay: the hint. */
   readonly mark: string;
   /** Region-select overlay: the whole-view button. */
@@ -80,6 +95,18 @@ export type Locale = "en" | "et" | "fi" | "ru";
 export type MessageOverrides = Readonly<Partial<Record<MessageKey, string>>>;
 
 const en: Messages = {
+  roadmap: "Roadmap",
+  roadmapEmpty: "There are no roadmap items yet.",
+  roadmapLoadFailed: "Could not load the roadmap.",
+  roadmapVoteFailed: "Could not save your vote. Try again.",
+  roadmapSuggest: "Suggest something",
+  roadmapDetails: "Details for {title}",
+  roadmapVote: "Vote for {title}",
+  roadmapVotes: "Votes: {votes}",
+  roadmap_in_progress: "In progress",
+  roadmap_planned: "Planned",
+  roadmap_considering: "Considering",
+  roadmap_shipped: "Shipped",
   report: "Report a problem",
   list: "My bug reports",
   mark: "Mark the problem. Drag a rectangle or press Enter to select the whole screen.",
@@ -140,6 +167,18 @@ const en: Messages = {
 };
 
 const et: Messages = {
+  roadmap: "Arendusplaan",
+  roadmapEmpty: "Arendusplaanis pole veel ühtegi ideed.",
+  roadmapLoadFailed: "Arendusplaani laadimine ebaõnnestus.",
+  roadmapVoteFailed: "Hääle salvestamine ebaõnnestus. Proovi uuesti.",
+  roadmapSuggest: "Paku idee",
+  roadmapDetails: "Vaata lähemalt: {title}",
+  roadmapVote: "Hääleta idee „{title}“ poolt",
+  roadmapVotes: "Hääli: {votes}",
+  roadmap_in_progress: "Töös",
+  roadmap_planned: "Plaanis",
+  roadmap_considering: "Kaalumisel",
+  roadmap_shipped: "Valmis",
   report: "Teata veast",
   list: "Minu veateated",
   mark: "Märgi probleemne koht. Lohista ristkülik või vajuta Enter, et valida terve vaade.",
@@ -200,6 +239,18 @@ const et: Messages = {
 };
 
 const fi: Messages = {
+  roadmap: "Kehityssuunnitelma",
+  roadmapEmpty: "Kehityssuunnitelmassa ei ole vielä kohteita.",
+  roadmapLoadFailed: "Kehityssuunnitelman lataaminen epäonnistui.",
+  roadmapVoteFailed: "Äänen tallentaminen epäonnistui. Yritä uudelleen.",
+  roadmapSuggest: "Ehdota jotain",
+  roadmapDetails: "Lisätietoja: {title}",
+  roadmapVote: "Äänestä kohdetta {title}",
+  roadmapVotes: "Ääniä: {votes}",
+  roadmap_in_progress: "Työn alla",
+  roadmap_planned: "Suunniteltu",
+  roadmap_considering: "Harkinnassa",
+  roadmap_shipped: "Julkaistu",
   report: "Ilmoita ongelmasta",
   list: "Omat vikailmoitukset",
   mark: "Merkitse ongelmakohta. Vedä suorakulmio tai valitse koko näkymä painamalla Enter.",
@@ -261,6 +312,18 @@ const fi: Messages = {
 };
 
 const ru: Messages = {
+  roadmap: "План развития",
+  roadmapEmpty: "В плане развития пока нет задач.",
+  roadmapLoadFailed: "Не удалось загрузить план развития.",
+  roadmapVoteFailed: "Не удалось сохранить ваш голос. Попробуйте ещё раз.",
+  roadmapSuggest: "Предложить идею",
+  roadmapDetails: "Подробнее о задаче «{title}»",
+  roadmapVote: "Голосовать за «{title}»",
+  roadmapVotes: "Голосов: {votes}",
+  roadmap_in_progress: "В работе",
+  roadmap_planned: "Запланировано",
+  roadmap_considering: "На рассмотрении",
+  roadmap_shipped: "Выпущено",
   report: "Сообщить о проблеме",
   list: "Мои сообщения об ошибках",
   mark: "Отметьте проблемное место. Выделите прямоугольник или нажмите Enter, чтобы выбрать весь экран.",

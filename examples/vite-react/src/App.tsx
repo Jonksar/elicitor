@@ -1,16 +1,86 @@
-import { createMemoryTransport } from "@elicitor/react/testing";
+import { createMemoryRoadmapTransport, createMemoryTransport } from "@elicitor/react/testing";
 import {
   type ColorScheme,
   Elicitor,
   ElicitorProvider,
   ReportList,
   ReportThread,
+  Roadmap,
 } from "@elicitor/react-ui";
 import { type ReactElement, useEffect, useState } from "react";
 
 // Everything runs in the browser: a scripted fake model and an in-memory store. No server, no API
 // key. See ../server.example.ts for the real backend.
 const transport = createMemoryTransport({ delayMs: 450 });
+const roadmapTransport = createMemoryRoadmapTransport(
+  [
+    {
+      id: "saved-baskets",
+      title: "Saved baskets",
+      description: "Keep a basket of your regular teas and reorder it in one step.",
+      stage: "in_progress",
+      votes: 24,
+      viewerVoted: false,
+    },
+    {
+      id: "delivery-tracking",
+      title: "Delivery tracking",
+      description: "Follow your parcel from the order page.",
+      stage: "in_progress",
+      votes: 18,
+      viewerVoted: false,
+    },
+    {
+      id: "stock-alerts",
+      title: "Back-in-stock alerts",
+      description: "Get an email when your favourite tea or cup is available again.",
+      stage: "planned",
+      votes: 32,
+      viewerVoted: true,
+    },
+    {
+      id: "gift-notes",
+      title: "Gift notes",
+      description: "Add a personal message when you send an order as a gift.",
+      stage: "planned",
+      votes: 15,
+      viewerVoted: false,
+    },
+    {
+      id: "tea-subscriptions",
+      title: "Tea subscriptions",
+      description: "Choose a regular delivery of the teas you drink most.",
+      stage: "considering",
+      votes: 27,
+      viewerVoted: false,
+    },
+    {
+      id: "wish-lists",
+      title: "Wish lists",
+      description: "Save products for later and share your list with friends.",
+      stage: "considering",
+      votes: 12,
+      viewerVoted: false,
+    },
+    {
+      id: "brewing-guides",
+      title: "Brewing guides",
+      description: "Find water temperatures and steeping times on every tea page.",
+      stage: "shipped",
+      votes: 41,
+      viewerVoted: false,
+    },
+    {
+      id: "order-history",
+      title: "Order history",
+      description: "See past orders and download their receipts from your account.",
+      stage: "shipped",
+      votes: 36,
+      viewerVoted: false,
+    },
+  ],
+  { userId: "demo-shopper", delayMs: 450 },
+);
 
 const LOCALES = [
   { value: "en", label: "English" },
@@ -95,6 +165,14 @@ function OrdersCard(): ReactElement {
   );
 }
 
+function RoadmapCard({ colorScheme }: { readonly colorScheme: ColorScheme }): ReactElement {
+  return (
+    <section className="card roadmap-card">
+      <Roadmap transport={roadmapTransport} colorScheme={colorScheme} />
+    </section>
+  );
+}
+
 export function App(): ReactElement {
   const [locale, setLocale] = useState("en");
   const [scheme, setScheme] = useState<ColorScheme>("system");
@@ -174,6 +252,7 @@ export function App(): ReactElement {
               </div>
             )}
           </aside>
+          <RoadmapCard colorScheme={scheme} />
         </main>
       </div>
       <Elicitor colorScheme={scheme} />

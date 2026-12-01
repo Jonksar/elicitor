@@ -22,9 +22,9 @@ English, Estonian, Finnish and Russian bundles with per-key overrides.
 pnpm install && pnpm dev
 ```
 
-This runs `examples/vite-react`: a small order page with a wrong total, the widget and a report
-list. A scripted fake model and an in-memory store run in the browser, so there is no server and no
-key.
+This runs `examples/vite-react`: a small order page with a wrong total, the widget, a report
+list and a roadmap with voting. A scripted fake model and in-memory stores run in the browser,
+so there is no server and no key.
 
 ## Quick start
 
@@ -166,6 +166,14 @@ suite runs on React 19 only.
    `@elicitor/react-ui` and build your own UI on `useElicitor`, `useReport` and `useCapture` from
    `@elicitor/react`.
 
+## Roadmap
+
+Mount `<Roadmap transport={roadmapTransport} />` to show items by stage and let signed-in users
+vote. The host owns the items and votes through two endpoint paths. The component shares the
+widget's themes and language bundles, and also works without a provider.
+
+See [Roadmap](docs/roadmap.md) for the client and server setup.
+
 ## Privacy
 
 Nothing is captured until the reporter opens the widget, with one exception: the console error
@@ -196,6 +204,7 @@ authorisation are the host's. Full field list: [docs/privacy.md](docs/privacy.md
 - [Adapters: model, store, transport](docs/adapters.md)
 - [Theming](docs/theming.md)
 - [Texts and languages](docs/i18n.md)
+- [Roadmap](docs/roadmap.md)
 - [Releasing](docs/releasing.md)
 - Package references: [core](packages/core/README.md), [anthropic](packages/anthropic/README.md),
   [capture](packages/capture/README.md), [react](packages/react/README.md),

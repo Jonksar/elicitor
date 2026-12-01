@@ -28,4 +28,5 @@ export {
   SummaryConfirm,
   type SummaryConfirmProps,
 } from "./report-thread.tsx";
+export { Roadmap, type RoadmapProps } from "./roadmap.tsx";
 export { type MessagesApi, useMessages } from "./use-messages.ts";
