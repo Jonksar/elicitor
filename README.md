@@ -56,13 +56,13 @@ You can turn either off. Read [what the widget collects and sends](docs/privacy.
 
 ## Package references
 
-| Package | Use it for |
-| --- | --- |
-| [`@elicitor/react-ui`](packages/react-ui/README.md) | Report widget, report list and roadmap UI |
-| [`@elicitor/react`](packages/react/README.md) | Headless hooks and browser transports |
-| [`@elicitor/capture`](packages/capture/README.md) | Screen marking and capture without React |
-| [`@elicitor/core`](packages/core/README.md) | Report intake, domain types and in-memory stores |
-| [`@elicitor/anthropic`](packages/anthropic/README.md) | Optional model adapter |
+| Package                                               | Use it for                                       |
+| ----------------------------------------------------- | ------------------------------------------------ |
+| [`@elicitor/react-ui`](packages/react-ui/README.md)   | Report widget, report list and roadmap UI        |
+| [`@elicitor/react`](packages/react/README.md)         | Headless hooks and browser transports            |
+| [`@elicitor/capture`](packages/capture/README.md)     | Screen marking and capture without React         |
+| [`@elicitor/core`](packages/core/README.md)           | Report intake, domain types and in-memory stores |
+| [`@elicitor/anthropic`](packages/anthropic/README.md) | Optional model adapter                           |
 
 See also [adapters](docs/adapters.md), [theming](docs/theming.md) and
 [contributing](CONTRIBUTING.md). The API is pre-1.0; breaking changes are listed in the package
