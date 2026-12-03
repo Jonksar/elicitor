@@ -65,7 +65,93 @@ describe("<Roadmap />", () => {
       .element(page.getByRole("link", { name: "Details for Alpha" }))
       .toHaveAttribute("href", "https://example.com/alpha");
     expect(page.getByRole("link", { name: "Details for Low votes" }).elements()).toHaveLength(0);
-    await expect.element(page.getByRole("button", { name: "Vote for Done work" })).toBeDisabled();
+    expect(page.getByRole("button", { name: "Vote for Done work" }).elements()).toHaveLength(0);
+  });
+
+  it("shows a shipped item's count as plain text with the screen-reader count", async () => {
+    await render(
+      <Roadmap
+        transport={createMemoryRoadmapTransport([
+          item({ id: "done", title: "Done work", stage: "shipped", votes: 9 }),
+        ])}
+      />,
+    );
+    const shipped = page.getByRole("region", { name: "Shipped (1)" });
+    await expect.element(shipped.getByRole("heading", { name: "Done work" })).toBeVisible();
+    expect(shipped.getByRole("button").elements()).toHaveLength(0);
+    const tally = shipped.element().querySelector(".el-roadmap-tally");
+    expect(tally?.textContent).toBe("9Votes: 9");
+    expect(tally?.querySelector("svg")).toBeNull();
+    await expect.element(shipped.getByText("Votes: 9")).toBeInTheDocument();
+  });
+
+  it("draws the vote arrow as an SVG chevron, not a text glyph", async () => {
+    await render(<Roadmap transport={createMemoryRoadmapTransport([item()])} />);
+    const toggle = page.getByRole("button", { name: "Vote for Export reports", exact: true });
+    await expect.element(toggle).toBeVisible();
+    const svg = toggle.element().querySelector("svg");
+    expect(svg?.getAttribute("aria-hidden")).toBe("true");
+    expect(toggle.element().textContent).not.toContain("↑");
+    expect(toggle.element().textContent).toBe("2Votes: 2");
+  });
+
+  it("describes each stage with a subtitle the host can override or hide", async () => {
+    const transport = createMemoryRoadmapTransport([item()]);
+    const { rerender } = await render(
+      <Roadmap transport={transport} messages={{ roadmap_planned_hint: "Up next" }} />,
+    );
+    await expect
+      .element(page.getByRole("region", { name: "Planned (1)" }))
+      .toHaveAccessibleDescription("Up next");
+    await expect
+      .element(page.getByRole("region", { name: "In progress (0)" }))
+      .toHaveAccessibleDescription("Actively being built");
+    await expect.element(page.getByText("Being weighed")).toBeVisible();
+    await expect.element(page.getByText("Done", { exact: true })).toBeVisible();
+
+    await rerender(<Roadmap transport={transport} showStageHints={false} />);
+    await expect.element(page.getByText("Up next")).not.toBeInTheDocument();
+    expect(page.getByText("Coming next").elements()).toHaveLength(0);
+    await expect
+      .element(page.getByRole("region", { name: "Planned (1)" }))
+      .not.toHaveAccessibleDescription();
+  });
+
+  it("clamps a long description to three lines with a show more toggle", async () => {
+    const long = Array.from({ length: 12 }, (_, i) => `Line ${i + 1} of a long description.`).join(
+      "\n",
+    );
+    await render(
+      <div style={{ width: 1024 }}>
+        <Roadmap
+          transport={createMemoryRoadmapTransport([
+            item({ id: "long", title: "Long one", description: long, votes: 5 }),
+            item({ id: "short", title: "Short one", description: "Brief." }),
+          ])}
+        />
+      </div>,
+    );
+    const text = page.getByText("Line 1 of", { exact: false });
+    await expect.element(text).toBeVisible();
+    const paragraph = text.element() as HTMLElement;
+    const lineHeight = Number.parseFloat(getComputedStyle(paragraph).lineHeight);
+    expect(paragraph.clientHeight).toBeLessThanOrEqual(Math.ceil(lineHeight * 3) + 1);
+
+    const more = page.getByRole("button", { name: "Show more" });
+    await expect.element(more).toHaveAttribute("aria-expanded", "false");
+    await expect.element(more).toHaveAttribute("aria-controls", paragraph.id);
+    await expect.element(more).toHaveAccessibleDescription("Long one");
+    expect(page.getByRole("button", { name: /Show (more|less)/ }).elements()).toHaveLength(1);
+
+    await userEvent.click(more);
+    const less = page.getByRole("button", { name: "Show less" });
+    await expect.element(less).toHaveAttribute("aria-expanded", "true");
+    expect(paragraph.clientHeight).toBeGreaterThan(lineHeight * 10);
+    await userEvent.click(less);
+    await expect
+      .element(page.getByRole("button", { name: "Show more" }))
+      .toHaveAttribute("aria-expanded", "false");
+    expect(paragraph.clientHeight).toBeLessThanOrEqual(Math.ceil(lineHeight * 3) + 1);
   });
 
   it("keeps every stage in fixed order and an accessible name without the title", async () => {
@@ -256,11 +342,30 @@ describe("<Roadmap />", () => {
     const stage = (name: string) => page.getByRole("region", { name, exact: true }).element();
     const started = stage("In progress (0)");
     const planned = stage("Planned (1)");
-    expect(started.getBoundingClientRect().top).toBe(planned.getBoundingClientRect().top);
-    expect(started.getBoundingClientRect().left).toBeLessThan(planned.getBoundingClientRect().left);
+    const considering = stage("Considering (0)");
+    const shipped = stage("Shipped (0)");
+    const top = (node: Element) => node.getBoundingClientRect().top;
+    const left = (node: Element) => node.getBoundingClientRect().left;
+    // Wide: all four stages on one row.
+    expect([planned, considering, shipped].map(top)).toEqual([
+      top(started),
+      top(started),
+      top(started),
+    ]);
+    expect(left(started)).toBeLessThan(left(planned));
+    expect(left(considering)).toBeLessThan(left(shipped));
 
+    // Mid width: two by two, so "Shipped" never sits alone on a row.
     const host = page.getByTestId("roadmap-host").element() as HTMLElement;
+    host.style.width = "700px";
+    await expect.poll(() => top(considering)).toBeGreaterThan(top(started));
+    expect(top(planned)).toBe(top(started));
+    expect(top(shipped)).toBe(top(considering));
+    expect(left(considering)).toBe(left(started));
+    expect(left(shipped)).toBe(left(planned));
+
     host.style.width = "360px";
+    await expect.poll(() => left(planned)).toBe(left(started));
     expect(started.getBoundingClientRect().left).toBe(planned.getBoundingClientRect().left);
     expect(started.getBoundingClientRect().top).toBeLessThan(planned.getBoundingClientRect().top);
     expect(host.scrollWidth).toBeLessThanOrEqual(host.clientWidth);

@@ -24,6 +24,14 @@ export type Messages = {
   readonly roadmap_planned: string;
   readonly roadmap_considering: string;
   readonly roadmap_shipped: string;
+  /** One-line subtitles under the stage headings; `<Roadmap showStageHints={false} />` hides them. */
+  readonly roadmap_in_progress_hint: string;
+  readonly roadmap_planned_hint: string;
+  readonly roadmap_considering_hint: string;
+  readonly roadmap_shipped_hint: string;
+  /** Expands a roadmap description that is clamped to three lines. */
+  readonly roadmapShowMore: string;
+  readonly roadmapShowLess: string;
   /** Region-select overlay: the hint. */
   readonly mark: string;
   /** Region-select overlay: the whole-view button. */
@@ -107,6 +115,12 @@ const en: Messages = {
   roadmap_planned: "Planned",
   roadmap_considering: "Considering",
   roadmap_shipped: "Shipped",
+  roadmap_in_progress_hint: "Actively being built",
+  roadmap_planned_hint: "Coming next",
+  roadmap_considering_hint: "Being weighed",
+  roadmap_shipped_hint: "Done",
+  roadmapShowMore: "Show more",
+  roadmapShowLess: "Show less",
   report: "Report a problem",
   list: "My bug reports",
   mark: "Mark the problem. Drag a rectangle or press Enter to select the whole screen.",
@@ -179,6 +193,12 @@ const et: Messages = {
   roadmap_planned: "Plaanis",
   roadmap_considering: "Kaalumisel",
   roadmap_shipped: "Valmis",
+  roadmap_in_progress_hint: "Praegu töös",
+  roadmap_planned_hint: "Tuleb järgmisena",
+  roadmap_considering_hint: "Alles kaalume",
+  roadmap_shipped_hint: "Tehtud",
+  roadmapShowMore: "Näita rohkem",
+  roadmapShowLess: "Näita vähem",
   report: "Teata veast",
   list: "Minu veateated",
   mark: "Märgi probleemne koht. Lohista ristkülik või vajuta Enter, et valida terve vaade.",
@@ -251,6 +271,12 @@ const fi: Messages = {
   roadmap_planned: "Suunniteltu",
   roadmap_considering: "Harkinnassa",
   roadmap_shipped: "Julkaistu",
+  roadmap_in_progress_hint: "Rakenteilla juuri nyt",
+  roadmap_planned_hint: "Tulossa seuraavaksi",
+  roadmap_considering_hint: "Harkitsemme vielä",
+  roadmap_shipped_hint: "Valmiina",
+  roadmapShowMore: "Näytä lisää",
+  roadmapShowLess: "Näytä vähemmän",
   report: "Ilmoita ongelmasta",
   list: "Omat vikailmoitukset",
   mark: "Merkitse ongelmakohta. Vedä suorakulmio tai valitse koko näkymä painamalla Enter.",
@@ -324,6 +350,12 @@ const ru: Messages = {
   roadmap_planned: "Запланировано",
   roadmap_considering: "На рассмотрении",
   roadmap_shipped: "Выпущено",
+  roadmap_in_progress_hint: "Уже разрабатываем",
+  roadmap_planned_hint: "На очереди",
+  roadmap_considering_hint: "Пока обдумываем",
+  roadmap_shipped_hint: "Готово",
+  roadmapShowMore: "Показать больше",
+  roadmapShowLess: "Свернуть",
   report: "Сообщить о проблеме",
   list: "Мои сообщения об ошибках",
   mark: "Отметьте проблемное место. Выделите прямоугольник или нажмите Enter, чтобы выбрать весь экран.",
