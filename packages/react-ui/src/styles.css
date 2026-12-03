@@ -1069,11 +1069,6 @@
   line-clamp: 3;
 }
 
-.elicitor .el-roadmap-more {
-  justify-self: start;
-  font-size: 13px;
-}
-
 .elicitor .el-roadmap-content .el-link {
   justify-self: start;
   font-size: 13px;
