@@ -111,6 +111,10 @@ restores the previous item and shows an error notice.
 - `locale` and `messages` let the component work without a provider. Inside a provider, its
   locale and message overrides take priority.
 
+The grid responds to the roadmap's width. In shrink-to-fit layouts, give the roadmap an explicit
+width through `className` or use a host layout that stretches it. Inline-size containment
+prevents content-based sizing.
+
 Exports include `Roadmap`, `RoadmapProps` and the roadmap hooks, transports and wire types
 re-exported from `@elicitor/react`. The component uses the same stylesheet and theme tokens as
 the report widget. See [Roadmap](../../docs/roadmap.md) for a client and server example.

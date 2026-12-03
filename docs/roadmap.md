@@ -31,6 +31,11 @@ messages. See [texts and languages](i18n.md).
 Stages appear in the order `in_progress`, `planned`, `considering`, `shipped`.
 Items within a stage sort by vote count, then title.
 
+The grid uses the roadmap's width, with four columns at 900px or wider, two at 520px or wider,
+and one below 520px. In shrink-to-fit layouts, such as inline-blocks or non-stretch flex/grid
+items, give the roadmap an explicit width through `className` or use a host layout that stretches
+it. Its inline-size containment prevents the contents from supplying an intrinsic width.
+
 Each stage shows a subtitle by default. Set `showStageHints={false}` to hide these subtitles,
 or override their text with the `roadmap_<stage>_hint` keys in `messages`.
 

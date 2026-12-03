@@ -107,7 +107,7 @@ describe("<Roadmap />", () => {
       .element(page.getByRole("region", { name: "In progress (0)" }))
       .toHaveAccessibleDescription("Actively being built");
     await expect.element(page.getByText("Being weighed")).toBeVisible();
-    await expect.element(page.getByText("Done", { exact: true })).toBeVisible();
+    await expect.element(page.getByText("Available now", { exact: true })).toBeVisible();
 
     await rerender(<Roadmap transport={transport} showStageHints={false} />);
     await expect.element(page.getByText("Up next")).not.toBeInTheDocument();
