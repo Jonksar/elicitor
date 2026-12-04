@@ -6,6 +6,9 @@ the model. They talk over a small REST shape, or any transport you write.
 
 ## 1. Install
 
+These commands are for the npm release. Until the packages are published, you can
+[run the demo from source](../README.md#run-the-demo-without-an-api-key) without an API key.
+
 ```sh
 pnpm add @elicitor/react-ui                                     # browser
 pnpm add @elicitor/core @elicitor/anthropic @anthropic-ai/sdk   # server

@@ -6,9 +6,8 @@ attaches the screenshot to the first user message. It returns the model's raw te
 
 ## Install
 
-```sh
-pnpm add @elicitor/core @elicitor/anthropic @anthropic-ai/sdk
-```
+For installation and release availability, see the
+[integration guide](../../docs/quick-start.md#1-install).
 
 `@anthropic-ai/sdk` (>= 1.8.0 < 2) is a peer dependency.
 

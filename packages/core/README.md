@@ -5,9 +5,8 @@ sentence into a reproducible bug report, then waits for the reporter to confirm 
 runtime dependencies, no I/O of its own. It runs on a server (or, for tests and demos, in the
 browser) over a model adapter and a store you provide.
 
-```sh
-pnpm add @elicitor/core
-```
+For installation and release availability, see the
+[integration guide](../../docs/quick-start.md#1-install).
 
 ```ts
 import { createIntake, createMemoryStore } from "@elicitor/core";
