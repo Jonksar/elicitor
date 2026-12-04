@@ -2,7 +2,8 @@
 
 `<Roadmap />` shows the work your product is considering, planning, building and has shipped.
 Signed-in users can vote for an item and take their vote back. Each user has one vote per item.
-Shipped items show their vote counts with voting disabled.
+Shipped items show plain-text vote counts without a vote control. Screen readers hear the
+localized count, such as "Votes: 9".
 
 The host owns the items, storage and signed-in users. The roadmap uses plain data and makes no
 model calls. It shares the widget's stylesheet, theme tokens and language bundles.
@@ -29,6 +30,19 @@ messages. See [texts and languages](i18n.md).
 
 Stages appear in the order `in_progress`, `planned`, `considering`, `shipped`.
 Items within a stage sort by vote count, then title.
+
+The grid uses the roadmap's width, with four columns at 900px or wider, two at 520px or wider,
+and one below 520px. In shrink-to-fit layouts, such as inline-blocks or non-stretch flex/grid
+items, give the roadmap an explicit width through `className` or use a host layout that stretches
+it. Its inline-size containment prevents the contents from supplying an intrinsic width.
+
+Each stage shows a subtitle by default. Set `showStageHints={false}` to hide these subtitles,
+or override their text with the `roadmap_<stage>_hint` keys in `messages`.
+
+Descriptions are clamped to three lines. A "Show more" button appears only when the text
+overflows that limit. It expands the description and changes to "Show less" to collapse it
+again. The button exposes its expanded state and identifies the description it controls.
+
 Votes update optimistically while the request runs, and a failed vote restores the previous
 item with an error notice. The server's returned item supplies the final count and viewer vote.
 
