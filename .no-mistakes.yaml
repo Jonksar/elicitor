@@ -1,0 +1,9 @@
+review:
+  path_instructions:
+    - path: "packages/core/**"
+      instructions: |
+        Check that @elicitor/core still has no runtime dependencies. Trace any new
+        public API through its documented entry point (root, /engine or /testing).
+        Production callers should not need private imports or /testing helpers.
+        Look for an observable test and a usage note in the package README, as
+        required by CONTRIBUTING.md.
