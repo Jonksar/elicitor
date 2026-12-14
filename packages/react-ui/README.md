@@ -94,20 +94,25 @@ sentence), number and date. Loads on mount. A row opened from the list stops sho
 Reply, confirm and withdraw controls follow `canReply`, `canConfirm` and `canWithdraw` from the
 report strictly: when a flag is false the control is not rendered at all. The host backend decides.
 
-### `<Roadmap transport onSuggest? showTitle? colorScheme? className? renderError? locale? messages? />`
+### `<Roadmap transport onSuggest? showTitle? showStageHints? colorScheme? className? renderError? locale? messages? />`
 
 Items grouped by stage with a vote toggle and optional public details link. Shipped items show
-their counts with voting disabled. Items sort by votes, then title. A failed vote restores the
-previous item and shows an error notice.
+plain-text vote counts without a vote control. Items sort by votes, then title. A failed vote
+restores the previous item and shows an error notice.
 
 - `transport` is a `RoadmapTransport`, such as `createFetchRoadmapTransport("/api/elicitor")`.
 - Stages appear in the order `in_progress`, `planned`, `considering`, `shipped`.
 - `onSuggest` renders a "Suggest something" button and runs the host's suggestion handler when
   pressed.
 - `showTitle={false}` hides the built-in heading and keeps an accessible name.
+- `showStageHints` defaults to `true`. Set it to `false` to hide the stage subtitles. Override
+  their text with the `roadmap_<stage>_hint` keys in `messages`.
 - `renderError(error, retry)` replaces the default notice as on `ReportThread`.
 - `locale` and `messages` let the component work without a provider. Inside a provider, its
   locale and message overrides take priority.
+
+The grid responds to the roadmap's width. See the [layout guidance](../../docs/roadmap.md#client)
+for column breakpoints and sizing in shrink-to-fit layouts.
 
 Exports include `Roadmap`, `RoadmapProps` and the roadmap hooks, transports and wire types
 re-exported from `@elicitor/react`. The component uses the same stylesheet and theme tokens as

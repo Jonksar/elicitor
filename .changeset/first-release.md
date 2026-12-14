@@ -1,5 +1,4 @@
 ---
-
 "@elicitor/core": minor
 "@elicitor/anthropic": minor
 "@elicitor/capture": minor
