@@ -8,10 +8,13 @@ import {
   Roadmap,
 } from "@elicitor/react-ui";
 import { type ReactElement, useEffect, useState } from "react";
+import { createDemoModel } from "./demo-model.ts";
+import { InspectReport } from "./inspect-report.tsx";
+import { lineAmount, money, ORDER, ORDER_ID, SHOWN_TOTAL } from "./order.ts";
 
 // Everything runs in the browser: a scripted fake model and an in-memory store. No server, no API
 // key. See ../server.example.ts for the real backend.
-const transport = createMemoryTransport({ delayMs: 450 });
+const transport = createMemoryTransport({ model: createDemoModel(), delayMs: 450 });
 const roadmapTransport = createMemoryRoadmapTransport(
   [
     {
@@ -91,31 +94,12 @@ const LOCALES = [
 
 const SCHEMES: ReadonlyArray<ColorScheme> = ["system", "light", "dark"];
 
-interface Line {
-  readonly sku: string;
-  readonly item: string;
-  readonly quantity: number;
-  readonly unitPrice: number;
-}
-
-const ORDER: ReadonlyArray<Line> = [
-  { sku: "TB-210", item: "Ceramic teapot, 1.2 l", quantity: 2, unitPrice: 34.5 },
-  { sku: "CP-044", item: "Stoneware cup", quantity: 6, unitPrice: 9.9 },
-  { sku: "LF-118", item: "Loose leaf sampler", quantity: 3, unitPrice: 18.0 },
-  { sku: "TR-007", item: "Oak serving tray", quantity: 1, unitPrice: 42.0 },
-];
-
-// The bug to report: the shown total ignores one line (the real sum is 224.40).
-const SHOWN_TOTAL = 182.4;
-
-const money = new Intl.NumberFormat("en", { style: "currency", currency: "EUR" });
-
 function OrdersCard(): ReactElement {
   return (
     <section className="card" aria-labelledby="order-title">
       <header className="card-head">
         <div>
-          <p className="eyebrow">Order 10482 · Placed 3 days ago</p>
+          <p className="eyebrow">Order {ORDER_ID} · Placed 3 days ago</p>
           <h1 id="order-title">Order summary</h1>
         </div>
         <span className="pill">Awaiting payment</span>
@@ -144,7 +128,7 @@ function OrdersCard(): ReactElement {
               </td>
               <td className="num">{line.quantity}</td>
               <td className="num">{money.format(line.unitPrice)}</td>
-              <td className="num">{money.format(line.quantity * line.unitPrice)}</td>
+              <td className="num">{money.format(lineAmount(line))}</td>
             </tr>
           ))}
         </tbody>
@@ -159,7 +143,8 @@ function OrdersCard(): ReactElement {
       </table>
       <p className="note">
         Something looks off here. Press <strong>Report a problem</strong> in the corner, mark the
-        total and say what is wrong in one sentence.
+        total and write <q>The order total is wrong</q>. The demo then asks which total you
+        expected.
       </p>
     </section>
   );
@@ -195,13 +180,14 @@ export function App(): ReactElement {
     <ElicitorProvider
       transport={transport}
       locale={locale}
-      getMetadata={() => ({ orderId: "10482" })}
+      getMetadata={() => ({ orderId: ORDER_ID })}
     >
       <div className="shell">
         <header className="topbar">
           <span className="brand">
             <span className="logo" aria-hidden="true" />
-            Teacup Supply <span className="muted">· demo</span>
+            Teacup Supply{" "}
+            <span className="muted">· Scripted demo, runs locally, resets on reload</span>
           </span>
           <div className="controls">
             <label>
@@ -249,6 +235,7 @@ export function App(): ReactElement {
                   showScreenshot
                   colorScheme={scheme}
                 />
+                <InspectReport key={selected} reportId={selected} transport={transport} />
               </div>
             )}
           </aside>

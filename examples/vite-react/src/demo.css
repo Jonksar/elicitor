@@ -233,3 +233,37 @@ h1 {
     padding: 8px 3px;
   }
 }
+
+.inspect {
+  margin-top: 16px;
+  font-size: 13px;
+}
+
+.inspect summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--page-muted);
+  font-weight: 550;
+}
+
+.inspect summary:focus-visible {
+  outline: 2px solid #4338ca;
+  outline-offset: 2px;
+}
+
+.inspect-note {
+  margin: 8px 0;
+  color: var(--page-muted);
+}
+
+.inspect-json {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--page-border);
+  border-radius: 8px;
+  background: var(--page-bg);
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
