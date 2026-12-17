@@ -33,7 +33,8 @@
 
 Before opening a pull request run
 `pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm size`. CI runs the same, plus the
-example build.
+demo tests (`examples/vite-react/src/demo-model.test.ts`) and the example build. On `main` it
+deploys the built demo to GitHub Pages.
 
 ## Changesets and versioning
 
