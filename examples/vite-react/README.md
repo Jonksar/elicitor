@@ -1,12 +1,22 @@
 # Elicitor demo (Vite + React)
 
-A small order page with a wrong total, the `<Elicitor />` widget and a "my reports" panel. It runs
-entirely in the browser: `createMemoryTransport()` from `@elicitor/react/testing` combines a
-scripted fake model with an in-memory store, so no server and no API key are needed.
+[Open the live demo](https://jonksar.github.io/elicitor/) or
+[run it locally](../../README.md#run-the-demo-without-an-api-key). The order page, report list
+and roadmap use in-memory transports from `@elicitor/react/testing`. No report goes to a server
+or a model provider. Reload to reset the demo.
+
+In English, mark the total and send "The order total is wrong". The [script](src/demo-model.ts)
+uses the sample order for the actual amount and reproduction steps. Answer "€224.40" or type
+your own expected total. You can revise that answer before confirming. Other sentences and
+languages use the generic scripted assistant.
+
+After confirming, close the widget, select the report under **My bug reports** and expand
+**Inspect report** to see the summary JSON without the screenshot or browser context.
+
+From the repository root, run the demo tests with:
 
 ```sh
-pnpm install
-pnpm dev   # from the repository root
+pnpm --filter elicitor-example-vite-react exec vitest run src/demo-model.test.ts
 ```
 
 The top bar switches the language (en, et, fi, ru), the colour scheme, and whether you act as the

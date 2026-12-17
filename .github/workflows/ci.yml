@@ -27,7 +27,29 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
+      - name: Test the order demo
+        run: pnpm exec vitest run src/demo-model.test.ts
+        working-directory: examples/vite-react
       - run: pnpm build
       - name: Build examples
         run: pnpm -r --filter "./examples/**" build
       - run: pnpm size
+      - name: Upload the tested demo
+        if: github.event_name == 'push' && github.repository == 'Jonksar/elicitor'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: examples/vite-react/dist
+
+  deploy-demo:
+    if: github.event_name == 'push' && github.repository == 'Jonksar/elicitor'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
